@@ -58,6 +58,8 @@ class CommentController extends Controller
             abort(403);
         }
 
+        $keyword = request('keyword');
+
         $validator = Validator::make($request->all(), [
             'content' => 'required|max:255',
         ]);
@@ -70,7 +72,7 @@ class CommentController extends Controller
         $comment->save();
 
         return redirect()
-            ->route('posts.show', ['post' => $comment->post_id, 'comment' => $comment->id, 'post_page' => request('post_page'), 'comment_page' => request('comment_page')])
+            ->route('posts.show', ['post' => $comment->post_id, 'keyword' => $keyword, 'comment' => $comment->id, 'post_page' => request('post_page'), 'comment_page' => request('comment_page')])
             ->with('success', 'コメントを更新しました!');
     }
 }

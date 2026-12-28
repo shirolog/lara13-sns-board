@@ -29,7 +29,7 @@
 
             @if ($post->user_id === Auth::id())
                 <div class="d-flex justify-content-end gap-2">
-                    <a href="{{ route('posts.edit', ['post' => $post->id, 'post_page' => request('post_page'), 'comment_page' => request('comment_page'), 'return_to' => 'show']) }}"
+                    <a href="{{ route('posts.edit', ['post' => $post->id, 'keyword' => request('keyword'), 'post_page' => request('post_page'), 'comment_page' => request('comment_page'), 'return_to' => 'show']) }}"
                         class="btn btn-primary btn-sm">
                         編集
                     </a>
@@ -69,7 +69,7 @@
 
                         @if ($comment->user_id === Auth::id())
                             <div class="d-flex justify-content-end gap-2 mt-2">
-                                <a href="{{ route('comments.edit', ['comment' => $comment->id, 'post' => $post->id, 'post_page' => request('post_page'), 'comment_page' => request('comment_page')]) }}"
+                                <a href="{{ route('comments.edit', ['comment' => $comment->id, 'keyword' => request('keyword'), 'post' => $post->id, 'post_page' => request('post_page'), 'comment_page' => request('comment_page')]) }}"
                                     class="btn btn-primary btn-sm">
                                     編集
                                 </a>

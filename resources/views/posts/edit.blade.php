@@ -7,7 +7,8 @@
         <div class="card-body">
             <h2 class="card-title mb-4">投稿編集</h2>
 
-            <form action="{{ route('posts.update', ['post' => $post->id, 'post_page' => request('post_page'), 'comment_page' => request('comment_page')]) }}"
+            <form
+                action="{{ route('posts.update', ['post' => $post->id, 'keyword' => request('keyword'), 'post_page' => request('post_page'), 'comment_page' => request('comment_page')]) }}"
                 method="POST">
                 <input type="hidden" name="return_to" value="{{ request('return_to') }}">
                 @csrf
@@ -36,13 +37,25 @@
                     <button type="submit" class="btn btn-primary">
                         更新する
                     </button>
-
-                    <a href="{{ route('posts.index', [
-                        'post_page' => request('post_page'),
-                    ]) }}"
-                        class="btn btn-outline-secondary">
-                        戻る
-                    </a>
+                    @if (request('return_to') === 'show')
+                        <a href="{{ route('posts.show', [
+                            'post' => $post->id,
+                            'keyword' => request('keyword'),
+                            'post_page' => request('post_page'),
+                            'comment_page' => request('comment_page'),
+                        ]) }}"
+                            class="btn btn-outline-secondary">
+                            戻る
+                        </a>
+                    @else
+                        <a href="{{ route('posts.index', [
+                            'keyword' => request('keyword'),
+                            'post_page' => request('post_page'),
+                        ]) }}"
+                            class="btn btn-outline-secondary">
+                            戻る
+                        </a>
+                    @endif
                 </div>
             </form>
         </div>

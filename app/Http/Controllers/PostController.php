@@ -20,7 +20,7 @@ class PostController extends Controller
             $posts = $posts->where('title', 'like', '%' . $keyword . '%')->orWhere('content', 'like', '%' . $keyword . '%');
         }
 
-        $posts = $posts->latest()->paginate(1, ['*'], 'post_page');
+        $posts = $posts->latest()->paginate(10, ['*'], 'post_page');
 
         return view('index', compact('posts'));
     }
@@ -72,6 +72,8 @@ class PostController extends Controller
             abort(403);
         }
 
+        $keyword = request('keyword');
+
         $validator = Validator::make($request->all(), [
             'title' => 'required|string|max:255',
             'content' => 'required|string|max:100',
@@ -89,6 +91,7 @@ class PostController extends Controller
             return redirect()
                 ->route('posts.show', [
                     'post' => $post->id,
+                    'keyword' => $keyword,
                     'post_page' => $request->input('post_page'),
                     'comment_page' => $request->input('comment_page'),
                 ])
@@ -97,6 +100,7 @@ class PostController extends Controller
 
         return redirect()
             ->route('posts.index', [
+                'keyword' => $keyword,
                 'post_page' => $request->input('post_page'),
             ])
             ->with('success', 'ポストを更新しました');
@@ -110,7 +114,7 @@ class PostController extends Controller
             ->comments()
             ->with('user')
             ->latest()
-            ->paginate(1, ['*'], 'comment_page');
+            ->paginate(10, ['*'], 'comment_page');
         return view('posts.show', compact('post', 'comments'));
     }
 }

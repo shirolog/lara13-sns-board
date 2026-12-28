@@ -50,7 +50,7 @@
                 <div class="card-body">
                     <p class="text-muted small mb-2">投稿者: {{ $post->user->name }}</p>
                     <h3 class="card-title"><a class="text-decoration-none"
-                            href="{{ route('posts.show', ['post' => $post->id, 'post_page' => request('post_page')]) }}">投稿タイトル:
+                            href="{{ route('posts.show', ['post' => $post->id, 'keyword' => request('keyword'), 'post_page' => request('post_page')]) }}">投稿タイトル:
                             {{ $post->title }}</a>
                     </h3>
 
@@ -81,7 +81,7 @@
 
                     @if ($post->user_id === Auth::id())
                         <div class="d-flex justify-content-end gap-2 mt-3">
-                            <a href="{{ route('posts.edit', ['post' => $post->id, 'post_page' => request('post_page'), 'return_to' => 'index']) }}"
+                            <a href="{{ route('posts.edit', ['post' => $post->id, 'keyword' => request('keyword'),  'post_page' => request('post_page'), 'return_to' => 'index']) }}"
                                 class="btn btn-primary btn-sm">
                                 編集
                             </a>

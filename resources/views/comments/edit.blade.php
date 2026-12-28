@@ -8,7 +8,7 @@
             <h2 class="card-title mb-4">コメント編集</h2>
 
             <form
-                action="{{ route('comments.update', ['post' => $comment->post_id, 'comment' => $comment->id, 'post_page' => request('post_page'), 'comment_page' => request('comment_page')]) }}"
+                action="{{ route('comments.update', ['comment' => $comment->id, 'keyword' => request('keyword'), 'post' => $comment->post_id, 'post_page' => request('post_page'), 'comment_page' => request('comment_page')]) }}"
                 method="POST">
                 @csrf
                 @method('PUT')
@@ -28,6 +28,7 @@
 
                     <a href="{{ route('posts.show', [
                         'post' => $comment->post_id,
+                        'keyword' => request('keyword'),
                         'comment' => $comment->id,
                         'post_page' => request('post_page'),
                         'comment_page' => request('comment_page'),

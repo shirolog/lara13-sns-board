@@ -1,58 +1,127 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Laravel SNSアプリ
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Laravel 13とBladeを使用して制作したSNSアプリケーションです。
 
-## About Laravel
+ユーザー登録・ログイン、投稿、コメント、いいねなど、SNSの基本機能を実装しました。
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 使用技術
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- PHP 8.4
+- Laravel 13
+- Laravel Breeze
+- Blade
+- Bootstrap 5
+- JavaScript
+- MariaDB
+- Vite
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## 主な機能
 
-## Learning Laravel
+### 認証機能
+- ユーザー登録
+- ログイン・ログアウト
+- プロフィール編集
+- パスワード変更
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### 投稿機能
+- 投稿一覧表示
+- 投稿の新規作成
+- 投稿の編集・削除
+- 投稿詳細表示
+- タイトル・本文による部分一致検索
+- ページネーション
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### コメント機能
+- コメントの投稿
+- コメントの編集・削除
+- コメント一覧表示
+- ページネーション
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+### いいね機能
+- 投稿へのいいね
+- いいねの解除
 
-## Agentic Development
+### セキュリティ
+- ログイン認証
+- 投稿・コメントの所有者チェック
+- バリデーション
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## 画面イメージ
+
+<!-- ここにスクリーンショットを追加 -->
+
+## インストール方法
+
+### 1. リポジトリをクローン
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone [GitHubリポジトリURL]
+cd [プロジェクトフォルダ]
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### 2. Composerパッケージをインストール
 
-## Contributing
+```bash
+composer install
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 3. 環境設定ファイルを作成
 
-## Code of Conduct
+```bash
+cp .env.example .env
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 4. アプリケーションキーを生成
 
-## Security Vulnerabilities
+```bash
+php artisan key:generate
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 5. データベース設定
 
-## License
+`.env` のデータベース設定を環境に合わせて変更してください。
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=データベース名
+DB_USERNAME=ユーザー名
+DB_PASSWORD=パスワード
+```
+
+※ MariaDBを使用する場合も、Laravelの接続設定では通常 `mysql` を指定します。
+
+### 6. マイグレーション
+
+```bash
+php artisan migrate
+```
+
+### 7. フロントエンドパッケージをインストール
+
+```bash
+npm install
+```
+
+### 8. 開発サーバーを起動
+
+```bash
+npm run dev
+```
+
+別のターミナルでLaravelのサーバーを起動します。
+
+```bash
+php artisan serve
+```
+
+ブラウザで以下にアクセスしてください。
+
+```text
+http://127.0.0.1:8000
+```
+
+## 制作目的
+
+Laravelの学習を通じて、Webアプリケーションの基本的な仕組みやCRUD処理、認証、データベース連携などを理解することを目的として制作しました。
